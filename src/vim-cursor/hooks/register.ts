@@ -32,8 +32,9 @@ function findTarget($: EngineInterface) {
       'sh',
       '-c',
       'p=$PPID; while [ "${p:-1}" -gt 1 ]; do t=$(ps -o tty= -p "$p" | tr -d " "); ' +
-        'if [ -n "$t" ] && [ "$t" != "?" ]; then echo "/dev/$t"; ' +
-        'echo "${XDG_RUNTIME_DIR:-/tmp}/claude-vim-mode.$(echo "$t" | tr / -)"; exit; fi; ' +
+        // no terminal is "?" on Linux and "??" on macOS
+        'case "$t" in ""|*"?"*) ;; *) echo "/dev/$t"; ' +
+        'echo "${XDG_RUNTIME_DIR:-/tmp}/claude-vim-mode.$(echo "$t" | tr / -)"; exit ;; esac; ' +
         'p=$(ps -o ppid= -p "$p" | tr -d " "); done',
     ])
     .then(r => {
