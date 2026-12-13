@@ -2,6 +2,8 @@
 
 Gives Claude Code's vim mode a thin bar cursor in INSERT mode and a block cursor in NORMAL and VISUAL mode, like Neovim's default `guicursor`.
 
+> This behavior is present in the Codex TUI and is an active feature request for Claude Code. Once CC supports this functionality natively, this plugin will be deprecated.
+
 ## Why
 
 Claude Code's vim mode has no setting for the cursor shape, so it always shows a block. The status line does receive the current mode, but Claude Code waits 300 ms after changes stop before running it, so a cursor driven by the status line alone lags visibly.
