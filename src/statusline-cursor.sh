@@ -6,8 +6,9 @@
 #
 #   statusline-cursor.sh bash /path/to/your-statusline.sh
 input=$(cat)
-mode=$(printf '%s' "$input" | jq -r '.vim.mode // empty' 2>/dev/null)
-case "${mode^^}" in
+# (uppercased by jq: macOS ships bash 3.2, which has no ${var^^})
+mode=$(printf '%s' "$input" | jq -r '.vim.mode // empty | ascii_upcase' 2>/dev/null)
+case "$mode" in
   INSERT) shape=5 ;;   # blinking bar
   "")     shape=  ;;   # vim mode off: leave the cursor alone
   *)      shape=1 ;;   # blinking block (NORMAL, VISUAL, ...)
@@ -19,12 +20,15 @@ if [ -n "$shape" ]; then
   p=$PPID
   while [ -n "$p" ] && [ "$p" -gt 1 ]; do
     t=$(ps -o tty= -p "$p" 2>/dev/null | tr -d ' ')
-    if [ -n "$t" ] && [ "$t" != "?" ]; then
-      printf '\e[%s q' "$shape" > "/dev/$t" 2>/dev/null
-      # The vim-cursor mod reads the real mode from here to correct its guess.
-      printf '%s\n' "$mode" > "${XDG_RUNTIME_DIR:-/tmp}/claude-vim-mode.${t//\//-}" 2>/dev/null
-      break
-    fi
+    case "$t" in
+      ""|*"?"*) ;;   # no terminal: "?" on Linux, "??" on macOS
+      *)
+        printf '\033[%s q' "$shape" > "/dev/$t" 2>/dev/null
+        # The vim-cursor mod reads the real mode from here to correct its guess.
+        printf '%s\n' "$mode" > "${XDG_RUNTIME_DIR:-/tmp}/claude-vim-mode.${t//\//-}" 2>/dev/null
+        break
+        ;;
+    esac
     p=$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ')
   done
 fi
