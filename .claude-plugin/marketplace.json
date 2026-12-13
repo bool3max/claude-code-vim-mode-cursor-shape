@@ -1,0 +1,13 @@
+{
+  "name": "claude-code-vim-mode-cursor-shape",
+  "owner": {
+    "name": "bool3max"
+  },
+  "plugins": [
+    {
+      "name": "vim-cursor",
+      "source": "./src/vim-cursor"
+    }
+  ],
+  "description": "Bar cursor in Claude Code vim INSERT mode, block in NORMAL/VISUAL"
+}
