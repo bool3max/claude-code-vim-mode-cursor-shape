@@ -2,6 +2,8 @@
 
 Gives Claude Code's vim mode a thin bar cursor in INSERT mode and a block cursor in NORMAL and VISUAL mode.
 
+![The prompt switching from NORMAL (block cursor) to INSERT (bar cursor) to VISUAL and back to NORMAL](assets/demo.gif)
+
 > This behavior is present in the Codex TUI and is an active feature request for Claude Code. Once CC supports this functionality natively, this plugin will be deprecated.
 
 ## Why
