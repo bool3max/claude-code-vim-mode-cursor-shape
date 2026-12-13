@@ -1,0 +1,10 @@
+{
+  "name": "vim-cursor",
+  "version": "0.1.0",
+  "description": "Bar cursor in vim INSERT mode, block in NORMAL/VISUAL, switched on the keypress",
+  "license": "MIT",
+  "repository": "https://github.com/bool3max/claude-code-vim-mode-cursor-shape",
+  "author": {
+    "name": "bool3max"
+  }
+}
