@@ -1,12 +1,12 @@
 # claude-code-vim-mode-cursor-shape
 
-Gives Claude Code's vim mode a thin bar cursor in INSERT mode and a block cursor in NORMAL and VISUAL mode, like Neovim's default `guicursor`.
+Gives Claude Code's vim mode a thin bar cursor in INSERT mode and a block cursor in NORMAL and VISUAL mode.
 
 > This behavior is present in the Codex TUI and is an active feature request for Claude Code. Once CC supports this functionality natively, this plugin will be deprecated.
 
 ## Why
 
-Claude Code's vim mode has no setting for the cursor shape, so it always shows a block. The status line does receive the current mode, but Claude Code waits 300 ms after changes stop before running it, so a cursor driven by the status line alone lags visibly.
+Claude Code's vim mode has no setting for the cursor shape, so it always shows a block. The status line _does_ receive the current mode, but Claude Code waits 300 ms after changes stop before running it, so a cursor driven by the status line alone **lags visibly**.
 
 ## How it works
 
@@ -19,7 +19,7 @@ Both find the terminal by walking up their parent processes to `claude`, since C
 
 ## Installation
 
-Requires Claude Code's vim mode (`/config` → Editor mode), `jq`, and a terminal that supports cursor-shape escape codes, such as kitty, Ghostty, WezTerm, foot or iTerm2.
+Requires Claude Code's vim mode (`/config` → Editor mode), `jq` in `$PATH`, and a terminal that supports cursor-shape escape codes, such as kitty, Ghostty, WezTerm, foot or iTerm2.
 
 1. Install the mod. At the Claude Code prompt:
 
@@ -54,7 +54,7 @@ Requires Claude Code's vim mode (`/config` → Editor mode), `jq`, and a termina
    If you already have a status line command, append it as arguments, and the script passes it the same input:
 
    ```json
-   "command": "bash ~/.claude/statusline-cursor.sh bash /path/to/your-statusline.sh"
+   "command": "bash ~/.claude/statusline-cursor.sh bash /path/to/your-own-existing-statusline.sh"
    ```
 
 Restart Claude Code. The mod works without the status line script, but then a wrong guess isn't corrected.
