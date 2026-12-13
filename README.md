@@ -19,7 +19,7 @@ Both find the terminal by walking up their parent processes to `claude`, since C
 
 ## Installation
 
-Requires Claude Code's vim mode (`/config` → Editor mode), `jq` in `$PATH`, and a terminal that supports cursor-shape escape codes, such as kitty, Ghostty, WezTerm, foot or iTerm2.
+Requires Claude Code's vim mode (`/config` → Editor mode), `jq` in `$PATH`, and a terminal that supports cursor-shape escape codes, such as kitty, Ghostty, WezTerm, foot or iTerm2. Works on Linux and macOS; macOS's built-in Terminal.app may ignore the cursor-shape codes.
 
 1. Install the mod. At the Claude Code prompt:
 
